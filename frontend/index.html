@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ParkSmart — Parking Intelligent IoT</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/landing.css" />
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="navbar-logo">
+      <div class="logo-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="1" y="3" width="15" height="13" rx="2"/>
+          <path d="M16 8h4l3 5v3h-7V8z"/>
+          <circle cx="5.5" cy="18.5" r="2.5"/>
+          <circle cx="18.5" cy="18.5" r="2.5"/>
+        </svg>
+      </div>
+      ParkSmart
+    </div>
+    <div class="navbar-nav">
+      <a href="index.html" class="nav-link active">Accueil</a>
+      <a href="dashboard.html" class="nav-link">Dashboard</a>
+      <a href="history.html" class="nav-link">Historique</a>
+    </div>
+    <div class="live-indicator">
+      <div class="live-dot"></div>
+      IoT Actif
+    </div>
+  </nav>
+
+  <div class="landing">
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-grid"></div>
+      <div class="hero-content">
+        <div class="hero-badge fade-in fade-in-1">
+          <div class="hero-badge-dot"></div>
+          Système IoT Temps Réel
+        </div>
+        <h1 class="hero-title fade-in fade-in-2">
+          Trouvez votre place<br/><span>instantanément</span>
+        </h1>
+        <p class="hero-subtitle fade-in fade-in-3">
+          Ne perdez plus de temps ni de carburant à chercher une place.<br/>
+          ParkSmart vous donne une vue en temps réel de la disponibilité du parking,
+          directement depuis nos capteurs IoT ESP32.
+        </p>
+        <div class="hero-actions fade-in fade-in-4">
+          <a href="dashboard.html" class="btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+            Voir en direct
+          </a>
+          <a href="history.html" class="btn-secondary">
+            Consulter l'historique
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="container">
+        <p class="features-label">Fonctionnalités</p>
+        <div class="features-grid fade-in fade-in-3">
+          <div class="feature-item">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </div>
+            <div class="feature-title">Temps réel</div>
+            <div class="feature-desc">Données mises à jour toutes les 2 secondes grâce aux capteurs HC-SR04 sur ESP32.</div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+              </svg>
+            </div>
+            <div class="feature-title">Historique complet</div>
+            <div class="feature-desc">Chaque événement est enregistré en MongoDB. Consultez les tendances et les heures de pointe.</div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2"/>
+                <line x1="8" y1="21" x2="16" y2="21"/>
+                <line x1="12" y1="17" x2="12" y2="21"/>
+              </svg>
+            </div>
+            <div class="feature-title">Interface intuitive</div>
+            <div class="feature-desc">Dashboard clair et moderne, accessible depuis n'importe quel appareil, en quelques secondes.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="preview-section">
+      <div class="preview-inner">
+        <h2 class="preview-title fade-in fade-in-1">Le dashboard en un coup d'œil</h2>
+        <p class="preview-sub fade-in fade-in-2">Visualisation claire de l'état de chaque place de parking</p>
+        <div class="preview-mockup fade-in fade-in-3">
+          <div class="mockup-bar">
+            <div class="mockup-dot" style="background:#ff5f5f;"></div>
+            <div class="mockup-dot" style="background:#f5a623;"></div>
+            <div class="mockup-dot" style="background:#22d07a;"></div>
+          </div>
+          <div class="mockup-places">
+            <div class="mockup-place free">
+              <div class="mockup-place-label">Place · 01</div>
+              <div class="mockup-place-status">Disponible</div>
+            </div>
+            <div class="mockup-place occupied">
+              <div class="mockup-place-label">Place · 02</div>
+              <div class="mockup-place-status">Occupée</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      ParkSmart — Système IoT de parking intelligent · ESP32 + HC-SR04 + MQTT + Node.js
+    </footer>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ParkSmart — Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="navbar-logo">
+      <div class="logo-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="1" y="3" width="15" height="13" rx="2"/>
+          <path d="M16 8h4l3 5v3h-7V8z"/>
+          <circle cx="5.5" cy="18.5" r="2.5"/>
+          <circle cx="18.5" cy="18.5" r="2.5"/>
+        </svg>
+      </div>
+      ParkSmart
+    </div>
+    <div class="navbar-nav">
+      <a href="index.html" class="nav-link">Accueil</a>
+      <a href="dashboard.html" class="nav-link active">Dashboard</a>
+      <a href="history.html" class="nav-link">Historique</a>
+    </div>
+    <div class="live-indicator">
+      <div class="live-dot"></div>
+      En direct
+    </div>
+  </nav>
+
+  <div class="page">
+    <div class="container">
+
+      <div class="dashboard-header fade-in fade-in-1">
+        <h1>Vue du parking</h1>
+        <p>Statut en temps réel — mise à jour automatique toutes les 2 secondes</p>
+      </div>
+
+      <!-- Connection status -->
+      <div class="connection-bar fade-in fade-in-2">
+        <div class="connection-status">
+          <div class="connection-dot" id="conn-dot"></div>
+          <span id="conn-text">Connexion en cours…</span>
+        </div>
+        <span class="connection-info">
+          Dernière mise à jour : <span id="last-update">--:--:--</span>
+        </span>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-row fade-in fade-in-2">
+        <div class="stat-card">
+          <div class="stat-label">Places totales</div>
+          <div class="stat-value blue" id="stat-total">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Disponibles</div>
+          <div class="stat-value green" id="stat-free">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Occupées</div>
+          <div class="stat-value red" id="stat-occupied">—</div>
+        </div>
+      </div>
+
+      <!-- Parking places -->
+      <div class="card fade-in fade-in-3" style="margin-bottom: 1.5rem;">
+        <div class="section-header">
+          <span class="section-title">Places de parking</span>
+        </div>
+
+        <!-- Occupancy bar -->
+        <div class="occupancy-bar-wrap" style="margin-bottom: 1.5rem;">
+          <div class="occupancy-label">
+            <span>Taux de disponibilité</span>
+            <span id="occ-pct">—</span>
+          </div>
+          <div class="occupancy-bar">
+            <div class="occupancy-fill" id="occupancy-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="parking-grid" id="parking-container">
+          <!-- Places injected by JS -->
+          <div class="place-card" style="opacity:0.4;">
+            <div class="place-top">
+              <span class="place-id">Place · 01</span>
+            </div>
+            <div class="place-info">
+              <div class="place-status-text" style="color:var(--text-muted)">Chargement…</div>
+            </div>
+          </div>
+          <div class="place-card" style="opacity:0.4;">
+            <div class="place-top">
+              <span class="place-id">Place · 02</span>
+            </div>
+            <div class="place-info">
+              <div class="place-status-text" style="color:var(--text-muted)">Chargement…</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Activity log -->
+      <div class="card fade-in fade-in-4">
+        <div class="section-header">
+          <span class="section-title">Activité récente</span>
+          <span class="section-meta">Changements détectés</span>
+        </div>
+        <div class="activity-list" id="activity-list">
+          <div style="text-align:center;padding:1.5rem;font-size:13px;color:var(--text-muted)">
+            En attente de changements…
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

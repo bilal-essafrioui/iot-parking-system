@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ParkSmart — Historique</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/history.css" />
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="navbar-logo">
+      <div class="logo-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="1" y="3" width="15" height="13" rx="2"/>
+          <path d="M16 8h4l3 5v3h-7V8z"/>
+          <circle cx="5.5" cy="18.5" r="2.5"/>
+          <circle cx="18.5" cy="18.5" r="2.5"/>
+        </svg>
+      </div>
+      ParkSmart
+    </div>
+    <div class="navbar-nav">
+      <a href="index.html" class="nav-link">Accueil</a>
+      <a href="dashboard.html" class="nav-link">Dashboard</a>
+      <a href="history.html" class="nav-link active">Historique</a>
+    </div>
+    <div class="live-indicator">
+      <div class="live-dot"></div>
+      En direct
+    </div>
+  </nav>
+
+  <div class="page">
+    <div class="container">
+
+      <div class="history-header fade-in fade-in-1">
+        <h1>Historique</h1>
+        <p>Tous les événements enregistrés par les capteurs IoT</p>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-row fade-in fade-in-2">
+        <div class="stat-card">
+          <div class="stat-label">Total événements</div>
+          <div class="stat-value blue" id="hist-total">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Fois libre</div>
+          <div class="stat-value green" id="hist-free">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Fois occupée</div>
+          <div class="stat-value red" id="hist-occupied">—</div>
+        </div>
+      </div>
+
+      <!-- Chart -->
+      <div class="chart-section fade-in fade-in-3">
+        <div class="chart-wrap">
+          <div class="section-header">
+            <span class="section-title">Disponibilité dans le temps</span>
+            <span class="section-meta">20 derniers événements</span>
+          </div>
+          <div class="chart-container">
+            <canvas id="historyChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="filters-bar fade-in fade-in-3">
+        <button class="filter-btn active" data-filter="all">Tous</button>
+        <button class="filter-btn free" data-filter="free">Libre</button>
+        <button class="filter-btn occupied" data-filter="occupied">Occupée</button>
+        <button class="filter-btn" data-filter="place1">Place 1</button>
+        <button class="filter-btn" data-filter="place2">Place 2</button>
+      </div>
+
+      <!-- Table -->
+      <div class="history-table-wrap fade-in fade-in-4">
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th>Place</th>
+              <th>Statut</th>
+              <th>Horodatage</th>
+            </tr>
+          </thead>
+          <tbody id="table-body">
+            <tr>
+              <td colspan="3" class="table-empty">Chargement…</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="pagination">
+          <span class="pagination-info" id="pagination-info"></span>
+          <div class="pagination-controls" id="pagination-controls"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="js/history.js"></script>
+</body>
+</html>
